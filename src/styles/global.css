@@ -1,0 +1,225 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: var(--cream);
+    color: var(--cocoa);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--cream);
+    color: var(--cocoa);
+    font-size: var(--text-body);
+    line-height: var(--lh-body);
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+
+  /* Subtle warm paper grain on cream surfaces (< 1 KB inline SVG noise) */
+  .paper-grain {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: var(--cocoa);
+    line-height: var(--lh-heading);
+    letter-spacing: -0.01em;
+  }
+
+  h1 {
+    font-size: var(--text-h1);
+  }
+
+  h2 {
+    font-size: var(--text-h2);
+  }
+
+  h3 {
+    font-size: var(--text-h3);
+  }
+
+  /* Accessible focus ring on every interactive element */
+  :focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-offset);
+  }
+
+  /* Remove default focus ring when clicking with pointer */
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+}
+
+@layer utilities {
+  .text-hero {
+    font-size: var(--text-hero);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+
+  .text-h1 {
+    font-size: var(--text-h1);
+    line-height: var(--lh-heading);
+  }
+
+  .text-h2 {
+    font-size: var(--text-h2);
+    line-height: var(--lh-heading);
+  }
+
+  .text-h3 {
+    font-size: var(--text-h3);
+    line-height: 1.25;
+  }
+
+  .text-body {
+    font-size: var(--text-body);
+    line-height: var(--lh-body);
+  }
+
+  .text-caption {
+    font-size: var(--text-caption);
+    line-height: 1.45;
+  }
+
+  .text-btn {
+    font-size: var(--text-btn);
+  }
+
+  .text-eyebrow {
+    font-size: var(--text-eyebrow);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+
+  .tracking-brand {
+    letter-spacing: 0.2em;
+  }
+
+  .arch-mask {
+    border-radius: var(--r-arch);
+  }
+
+  .container-studio {
+    width: 100%;
+    max-width: var(--max-w);
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .container-studio {
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+  }
+
+  .section-pad {
+    padding-top: var(--section-py-mobile);
+    padding-bottom: var(--section-py-mobile);
+  }
+
+  @media (min-width: 1024px) {
+    .section-pad {
+      padding-top: var(--section-py-desktop);
+      padding-bottom: var(--section-py-desktop);
+    }
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .print-frame {
+    background-color: var(--white);
+    padding: 0.5rem;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border);
+  }
+
+  .skip-link {
+    position: fixed;
+    top: -100px;
+    left: 1rem;
+    z-index: 100;
+    background: var(--cocoa);
+    color: var(--cream);
+    padding: 0.75rem 1.25rem;
+    border-radius: var(--r-sm);
+    font-weight: 600;
+    transition: top var(--dur-fast) var(--ease-studio);
+  }
+
+  .skip-link:focus {
+    top: 1rem;
+  }
+}
+
+/* Slow ambient float for decorative motifs only */
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-float-slow {
+  animation: float-gentle 8s ease-in-out infinite;
+}
+
+.animate-float-slower {
+  animation: float-gentle 10s ease-in-out infinite;
+  animation-delay: 1.5s;
+}
+
+/* Rainbow shimmer for loading placeholders */
+@keyframes shimmer-soft {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.rainbow-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--bg-soft) 20%,
+    var(--cloud) 45%,
+    var(--mint-tint) 60%,
+    var(--bg-soft) 80%
+  );
+  background-size: 200% 100%;
+  animation: shimmer-soft 2.2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-float-slow,
+  .animate-float-slower,
+  .rainbow-shimmer {
+    animation: none;
+  }
+}
